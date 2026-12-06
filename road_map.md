@@ -9,7 +9,7 @@
 
 | Chapter | テーマ | ステータス | 学習記録 |
 | :--- | :--- | :---: | :--- |
-| Chapter 1 | 最小環境の構築と Artisan コマンド基礎 | 未着手 | [chapter-01.md](docs/notes/chapter-01.md) |
+| Chapter 1 | 最小環境の構築と Artisan コマンド基礎 | 完了 | [chapter-01.md](docs/notes/chapter-01.md) |
 | Chapter 2 | 大量データ処理とメモリ管理 | 未着手 | `docs/notes/chapter-02.md` |
 | Chapter 3 | トランザクション境界・DBロック・冪等性（リラン設計） | 未着手 | `docs/notes/chapter-03.md` |
 | Chapter 4 | 排他制御とスケジューリング（起動パターン①） | 未着手 | `docs/notes/chapter-04.md` |
@@ -23,19 +23,22 @@
 ## Chapter 1: 最小環境の構築と Artisan コマンド基礎
 
 ### 学習項目・演習
-- [ ] Docker コンテナ（`app`, `db`, `redis`）の起動と接続確認
-- [ ] コンテナ内での Laravel プロジェクト初期化（Composer）と `.env` 設定（MySQL / Redis）
-- [ ] Artisan コマンドの構造理解（`signature`, `description`, `handle()`）
-- [ ] 引数・オプション設計（必須・任意・デフォルト値・配列・フラグ）とバリデーション
-- [ ] 標準入出力（`info`, `warn`, `error`, `table`, `withProgressBar`）と終了コード（`Command::SUCCESS` / `FAILURE` / `INVALID`）
-- [ ] **[実務観点]** バッチ専用ログチャンネルと構造化ログ設計（実行ID、処理件数、所要時間の記録）
+- [x] Docker コンテナ（`app`, `db`, `redis`）の起動と接続確認
+- [x] コンテナ内での Laravel プロジェクト初期化（Composer）と `.env` 設定（MySQL / Redis）
+- [x] Artisan コマンドの構造理解（`signature`, `description`, `handle()`）
+- [x] 引数・オプション設計（必須・任意・デフォルト値・配列・フラグ）とバリデーション
+- [x] 標準入出力（`info`, `warn`, `error`, `table`, `withProgressBar`）と終了コード（`Command::SUCCESS` / `FAILURE` / `INVALID`）
+- [x] **[実務観点]** バッチ専用ログチャンネルと構造化ログ設計（実行ID、処理件数、所要時間の記録）
 
 ### 学習メモ
-- **学習日**: YYYY-MM-DD
+- **学習日**: 2026-11-27 〜 2026-12-06
 - **学んだ要点**:
-  - （完了時に記入）
+  - PHP CLI モデルと必須拡張（`pdo_mysql`, `pcntl`, `redis`）、Docker サービス名での接続
+  - `#[Signature]` / `#[Description]`、`: int` 戻り値、終了コード（0: SUCCESS / 1: FAILURE / 2: INVALID）の契約
+  - `Validator::make()` による入力検証と `batch` 専用ログチャンネル・`run_id` による構造化ログ
 - **ハマりどころ**:
-  - （完了時に記入）
+  - `Validator::make()` に `$this->options()` をそのまま渡すと標準オプションが混ざり、フォールバック済み変数も検証できない
+  - `$this->table()` は `bool` の `false` を空文字として描画するため、明示的に `'true' / 'false'` へ変換する必要がある
 
 ---
 
