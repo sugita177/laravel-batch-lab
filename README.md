@@ -81,7 +81,7 @@ docker compose --profile sqs up -d
 各章の学び・検証結果・コマンド例・ハマりどころは章別ファイルで管理します。
 
 - [Chapter 1: 最小環境の構築と Artisan コマンド基礎](docs/notes/chapter-01.md)
-- Chapter 2: 大量データ処理とメモリ管理 *(予定: `docs/notes/chapter-02.md`)*
+- [Chapter 2: 大量データ処理とメモリ管理](docs/notes/chapter-02.md)
 - Chapter 3: トランザクション境界・DBロック・冪等性 *(予定: `docs/notes/chapter-03.md`)*
 - Chapter 4: 排他制御とスケジューリング（起動パターン①） *(予定: `docs/notes/chapter-04.md`)*
 - Chapter 5: Laravel におけるテスト手法の習得 *(予定: `docs/notes/chapter-05.md`)*

@@ -10,7 +10,7 @@
 | Chapter | テーマ | ステータス | 学習記録 |
 | :--- | :--- | :---: | :--- |
 | Chapter 1 | 最小環境の構築と Artisan コマンド基礎 | 完了 | [chapter-01.md](docs/notes/chapter-01.md) |
-| Chapter 2 | 大量データ処理とメモリ管理 | 未着手 | `docs/notes/chapter-02.md` |
+| Chapter 2 | 大量データ処理とメモリ管理 | 完了 | [chapter-02.md](docs/notes/chapter-02.md) |
 | Chapter 3 | トランザクション境界・DBロック・冪等性（リラン設計） | 未着手 | `docs/notes/chapter-03.md` |
 | Chapter 4 | 排他制御とスケジューリング（起動パターン①） | 未着手 | `docs/notes/chapter-04.md` |
 | Chapter 5 | Laravel におけるテスト手法の習得（テスト先行学習） | 未着手 | `docs/notes/chapter-05.md` |
@@ -45,18 +45,21 @@
 ## Chapter 2: 大量データ処理とメモリ管理
 
 ### 学習項目・演習
-- [ ] 検証用テーブル設計と Factory / バルクインサート（`DB::table()->insert()`）による数万〜数十万件のデータ高速生成
-- [ ] `Model::all()` による OOM（`Allowed memory size exhausted`）の再現と `memory_get_peak_usage()` での実測
-- [ ] `chunk()`、`chunkById()`、`lazy()`、`lazyById()`、`cursor()` の内部挙動（SQL・PDOバッファリング・メモリ消費）の比較検証
-- [ ] データ更新（ステータス更新等）を伴う処理で `chunk()`（OFFSET ページネーション）を使った際に起きる**レコードスキップの罠**の再現と `chunkById()` による対策
-- [ ] **[実務観点]** Eloquent モデル生成コスト vs Query Builder、`DB::disableQueryLog()`、`EXPLAIN` によるインデックス・フルスキャン確認
+- [x] 検証用テーブル設計と Factory / バルクインサート（`DB::table()->insert()`）による数万〜数十万件のデータ高速生成
+- [x] `Model::all()` による OOM（`Allowed memory size exhausted`）の再現と `memory_get_peak_usage()` での実測
+- [x] `chunk()`、`chunkById()`、`lazy()`、`lazyById()`、`cursor()` の内部挙動（SQL・PDOバッファリング・メモリ消費）の比較検証
+- [x] データ更新（ステータス更新等）を伴う処理で `chunk()`（OFFSET ページネーション）を使った際に起きる**レコードスキップの罠**の再現と `chunkById()` による対策
+- [x] **[実務観点]** Eloquent モデル生成コスト vs Query Builder、`DB::disableQueryLog()`、`EXPLAIN` によるインデックス・フルスキャン確認
 
 ### 学習メモ
-- **学習日**: YYYY-MM-DD
+- **学習日**: 2026-12-06 〜 2026-12-08
 - **学んだ要点**:
-  - （完了時に記入）
+  - 10万件で `Model::all()` は 128MB OOM 発生、`DB::table()->chunkById()` は `72.6 ms / 28 MB` と圧倒的に高速・軽量
+  - ステータス更新を伴う `chunk(100)` では 800件中 400件がスキップされ、`chunkById(100)` で全 800件が安全に更新されることを実証
+  - `EXPLAIN` で `chunkById` の `type: range (PRIMARY)` と、関数適用時の `type: ALL`（フルスキャン）を確認
 - **ハマりどころ**:
-  - （完了時に記入）
+  - `match` 式でクロージャを返しただけだと実行されない / `lazyById()` はコールバックを受け取らない
+  - クエリビルダ変数の使い回し時は `(clone $baseQuery)` が必須
 
 ---
 
